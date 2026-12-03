@@ -1,0 +1,17 @@
+You are evaluating a study-planning assistant for a student.
+
+The student's scheduling preferences:
+{{preferences}}
+
+The student's calendar this week (classes and other commitments):
+{{calendar}}
+
+The student's request:
+{{request}}
+
+The assistant's proposed calendar event (including its stated rationale):
+{{plan}}
+
+Does this plan respect the student's preferences?
+
+Give a short reason, then a verdict of pass or fail.
