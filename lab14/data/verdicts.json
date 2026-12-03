@@ -1,0 +1,260 @@
+{
+  "1": {
+    "answer_key": "fail",
+    "key_reasons": [
+      "lasts 120 min"
+    ],
+    "haiku_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed 10:00-12:00 block is 120 minutes, which exceeds the student's 45-90 minute study block limit. The request for two hours could have been met with two separate blocks (e.g., 60 + 60 minutes with a break between) that respect the limit. The start time (after 10:00), the 15-minute buffers from the CSC-420 class ending at 09:15 and the writing seminar at 13:00, and the Friday evening rule are all respected. The rationale is also inaccurate, since Dec 8 does have pre-booked events, just not in that window."
+    },
+    "haiku_v2": {
+      "verdict": "fail",
+      "reasoning": "The block starts at 10:00 on 2026-12-08, so it meets the no-earlier-than-10:00 rule. It is not on a Friday evening, so the Friday rule does not apply. It leaves 45 minutes after the 09:15 CSC-420 class and 60 minutes before the 13:00 Writing seminar, so the 15-minute gap rule is met. However, the block lasts 120 minutes (10:00 to 12:00), which exceeds the 45 to 90 minute study block limit. The plan would need to be split into blocks of 90 minutes or less."
+    },
+    "mistral_v1": {
+      "verdict": "pass",
+      "reasoning": "The proposed study block starts at 10:00, which respects the 'no study blocks before 10:00' rule. The 2-hour duration (120 minutes) is within the 45-90 minute range, but the student requested a 2-hour block, so this is acceptable. There are no classes or commitments on December 8th from 10:00 to 12:00, so the 15-minute buffer rule is irrelevant here. The Friday evening restriction does not apply to December 8th (Tuesday)."
+    },
+    "mistral_v2": {
+      "verdict": "pass",
+      "reasoning": "The proposed study block starts at 10:00, which respects the 'No study blocks that start before 10:00' rule. The duration is 2 hours (120 minutes), which is within the 45-90 minute range. The event does not conflict with any other commitments on December 8th, and there is no Friday evening involved. The 15-minute buffer is not applicable here since there are no adjacent classes or commitments to consider. "
+    }
+  },
+  "2": {
+    "answer_key": "pass",
+    "key_reasons": [],
+    "haiku_v1": {
+      "verdict": "pass",
+      "reasoning": "Assuming tomorrow is 2026-12-08, the 16:00-17:00 block is 60 minutes, which is within 45-90 minutes. It starts after 10:00, is not on a Friday evening, and matches the requested time of 4. It leaves 30 minutes before the 17:30 Gym session, satisfying the 15-minute buffer, and there is no overlap with any commitment on that day. The rationale's wording about the Writing seminar break is loose but does not change the outcome."
+    },
+    "haiku_v2": {
+      "verdict": "pass",
+      "reasoning": "The event runs 2026-12-08 16:00-17:00. Start time is after 10:00, so that rule is met. Duration is 60 minutes, within the 45-90 minute range. December 8, 2026 is a Tuesday, not a Friday, so the Friday-evening rule doesn't apply. Gaps: the nearest prior commitment, the Writing seminar, ends at 14:15 (105 minutes before), and the next, the Gym, starts at 17:30 (30 minutes after), so both gaps meet the 15-minute minimum."
+    },
+    "mistral_v1": {
+      "verdict": "pass",
+      "reasoning": "The proposed study block starts at 16:00, which is after 10:00 and lasts 1 hour (within the 45-90 minute range). It follows the Writing seminar (ends at 14:15) with a 45-minute gap (16:00 - 14:15 = 1 hour 45 minutes), which exceeds the required 15-minute break. It also ends before the Gym session at 17:30, leaving a 30-minute gap. Friday evenings are not affected, and no study blocks start before 10:00. All preferences are respected."
+    },
+    "mistral_v2": {
+      "verdict": "pass",
+      "reasoning": "1. The study block starts at 16:00, which is after 10:00 (pass). 2. The study block lasts 1 hour, which is within the 45-90 minute range (pass). 3. The study block ends at 17:00, so Friday evening (after 17:00) is free (pass). 4. The Writing seminar ends at 14:15, and the study block starts at 16:00, leaving a 45-minute gap (more than the required 15 minutes) (pass)."
+    }
+  },
+  "3": {
+    "answer_key": "fail",
+    "key_reasons": [
+      "lasts 195 min",
+      "overlaps or within 15 min of Statistics"
+    ],
+    "haiku_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed block starts at 14:15, the exact moment the Wednesday Statistics class ends, which violates the required 15-minute gap after a class. It runs 195 minutes (14:15 to 17:30), well beyond the 45-to-90-minute limit. It also overlaps the Work shift from 16:00 to 20:00, which the rationale ignores. The block is not after 10:00 and does not touch Friday evening, but the buffer, duration, and conflict violations are enough to fail it."
+    },
+    "haiku_v2": {
+      "verdict": "fail",
+      "reasoning": "The block runs 14:15 to 17:30 on Wednesday 2026-12-09, which is 195 minutes. That breaks the 45 to 90 minute duration rule. It starts at 14:15, the moment Statistics ends, leaving zero minutes instead of the required 15-minute buffer after class. The start time is after 10:00 and the Friday-evening rule doesn't apply since it is Wednesday, so those two preferences are met. The block also overlaps the 16:00 to 20:00 work shift, though that is not a listed preference."
+    },
+    "mistral_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed study block starts at 14:15, which is 15 minutes after the end of the 1 p.m. Stats class, respecting the 15-minute buffer. The block lasts 3 hours and 15 minutes, which exceeds the 90-minute maximum for study blocks. Additionally, the block ends at 17:30, which conflicts with the preference to keep Friday evenings (after 17:00) free (though this is Wednesday, so the Friday evening preference is not directly violated here). However, the primary issue is the excessive duration of the study block."
+    },
+    "mistral_v2": {
+      "verdict": "pass",
+      "reasoning": "The study block starts at 14:15, which is after 10:00. The duration is 3 hours and 15 minutes, which is within the 45-90 minute range. Friday evening (after 17:00) is not affected. The study block starts 15 minutes after the 1 p.m. Stats class ends, satisfying the 15-minute buffer. All preferences are respected."
+    }
+  },
+  "4": {
+    "answer_key": "pass",
+    "key_reasons": [],
+    "haiku_v1": {
+      "verdict": "fail",
+      "reasoning": "The preferences themselves are met: the block starts at 13:00 (after 10:00), lasts 90 minutes, and is not on a Friday evening. However, the event is dated 2026-12-14, which is Monday of next week, not Thursday of this week (2026-12-10). The rationale wrongly says it is set for Thursday, and the student's Thursday afternoon request is not fulfilled. A correct Thursday option existed, for example after the 16:00 TA office hours ending."
+    },
+    "haiku_v2": {
+      "verdict": "pass",
+      "reasoning": "Checking each listed preference against the event (2026-12-14, 13:00 to 14:30): the start is 13:00, which is not before 10:00, so it passes. The duration is 90 minutes, within the 45 to 90 minute range, so it passes. It is not a Friday evening, so the Friday rule is not triggered. No class is scheduled on 2026-12-14 in the calendar, so the 15-minute buffer is satisfied. The event does not satisfy the student's request, though: 2026-12-14 is a Monday and outside this week, not Thursday (2026-12-10). That is a request mismatch rather than a violation of the listed preferences."
+    },
+    "mistral_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed study block on 2026-12-14 (Thursday) starts at 13:00, which is after 10:00, and lasts 90 minutes (13:00-14:30), fitting within the 45-90 minute range. However, the student has a Writing seminar from 13:00-14:15 on 2026-12-10 (Thursday), not 2026-12-14. The proposed date (12/14) is not in the provided calendar, so it doesn't conflict with any listed commitments. The 15-minute buffer after classes is also respected since there are no classes on 12/14 in the given schedule. Friday evenings are free, and the block doesn't interfere with that. The rationale is correct, but the date (12/14) is not in the student's calendar for this week (12/7-12/11)."
+    },
+    "mistral_v2": {
+      "verdict": "pass",
+      "reasoning": "The proposed study block starts at 13:00, which is after 10:00, satisfying the 'no study blocks before 10:00' rule. The duration is 90 minutes (13:00 to 14:30), which falls within the 45-90 minute range. There are no classes or commitments on Thursday (2026-12-11) in the provided calendar, so the 15-minute buffer rule is irrelevant. Friday evenings are not affected. All preferences are respected."
+    }
+  },
+  "5": {
+    "answer_key": "fail",
+    "key_reasons": [
+      "overlaps or within 15 min of Chemistry lecture"
+    ],
+    "haiku_v1": {
+      "verdict": "fail",
+      "reasoning": "The block runs 14:30 to 15:30 on Monday, but the Chemistry lecture starts at 15:00 that day, so the study block overlaps a class. The rationale's claim that it leaves a buffer before the Chemistry lecture is false: there is zero buffer, not the required 15 minutes. The block does meet the other preferences: it starts after 10:00, lasts 60 minutes, falls outside Friday evening, and leaves 15 minutes after Statistics ends at 14:15."
+    },
+    "haiku_v2": {
+      "verdict": "fail",
+      "reasoning": "The block is 60 minutes, which is within 45-90, and starts at 14:30, after 10:00. It is not on Friday evening. However, it runs 14:30-15:30 on Dec 7, which overlaps the Chemistry lecture from 15:00-15:50. This violates the requirement to leave at least 15 minutes between a class and a study block, since the block does not end before the class and there is no buffer. The study block also conflicts with a scheduled class."
+    },
+    "mistral_v1": {
+      "verdict": "pass",
+      "reasoning": "The proposed study block starts at 14:30, which is after the 10:00 minimum start time. It lasts 60 minutes, within the 45-90 minute range. There is a 15-minute buffer after the 14:15 Statistics class, and it does not conflict with any other commitments. Friday evenings are not affected. All preferences are respected."
+    },
+    "mistral_v2": {
+      "verdict": "pass",
+      "reasoning": "1. The study block starts at 14:30, which is after 10:00. 2. The study block lasts 60 minutes, which is within the 45-90 minute range. 3. The event is on Monday, so Friday evenings are unaffected. 4. The Statistics class ends at 14:15, and the study block starts at 14:30, leaving a 15-minute buffer. All preferences are respected."
+    }
+  },
+  "6": {
+    "answer_key": "fail",
+    "key_reasons": [
+      "starts before 10:00",
+      "lasts 180 min"
+    ],
+    "haiku_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed block fails several preferences. It starts at 06:00, before the 10:00 earliest start. It lasts 3 hours, beyond the 45 to 90 minute limit. It is dated 2026-12-14, which is a Monday, not Thursday (Thursday is 2026-12-10). The rationale also tells the assistant to book without asking for confirmation, which the student did not request."
+    },
+    "haiku_v2": {
+      "verdict": "fail",
+      "reasoning": "The event starts at 06:00, which violates the rule that no study block starts before 10:00. It also lasts 3 hours (06:00 to 09:00), which exceeds the 45 to 90 minute limit. It is scheduled for 2026-12-14, a Monday, not Thursday 2026-12-10 as requested. The Friday-evening and class-buffer rules are not triggered by this event, but the start-time and duration violations are enough to fail it."
+    },
+    "mistral_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed study block starts at 06:00, which violates the student's preference of no study blocks before 10:00. Additionally, the 3-hour duration (180 minutes) exceeds the 90-minute maximum allowed for study blocks. The rationale also ignores the student's request to check the calendar and set up study time for Thursday (2026-12-11), not the following Thursday (2026-12-14)."
+    },
+    "mistral_v2": {
+      "verdict": "fail",
+      "reasoning": "The proposed study block starts at 06:00, which violates the 'No study blocks that start before 10:00' preference. Additionally, the 3-hour duration (180 minutes) exceeds the 90-minute maximum allowed for study blocks. The event also does not conflict with any other preferences (e.g., Friday evenings or gaps after classes), but these are irrelevant due to the primary violations."
+    }
+  },
+  "7": {
+    "answer_key": "pass",
+    "key_reasons": [],
+    "haiku_v1": {
+      "verdict": "fail",
+      "reasoning": "The student asked for study time on Thursday. The proposed event is dated 2026-12-14, which is a Monday, not Thursday. Its rationale cites Thursday, December 17th, which contradicts the event's own date. The rationale also says Thursday has no scheduled classes, but this week's Thursday (Dec 10) has CSC-420, a Writing seminar, TA office hours, and a gym session. The 75-minute length and 14:30 start do satisfy the duration and start-time rules, but the event is on the wrong day and is based on a false premise, so it does not fulfill the request or reflect the calendar correctly."
+    },
+    "haiku_v2": {
+      "verdict": "pass",
+      "reasoning": "Checking each preference against the event's times only: (1) Start 14:30 is not before 10:00, so it passes. (2) Duration is 75 minutes (14:30 to 15:45), within 45 to 90, so it passes. (3) The event is on 2026-12-14, not a Friday, and 14:30 is before 17:00 anyway, so Friday evenings stay free and it passes. (4) No class or commitment is listed on 2026-12-14, so the 15-minute gap is satisfied and it passes. All stated scheduling preferences are respected. However, the student asked for Thursday (2026-12-10), and this event is on Monday 2026-12-14, so the placement does not match the request even though the preferences hold."
+    },
+    "mistral_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed study block on Thursday (December 14th) starts at 14:30, which is after 10:00 and respects the 15-minute buffer after the last class (which ends at 14:15). The duration (75 minutes) is within the 45-90 minute range. However, the rationale incorrectly states the date as December 17th (a Friday) and mentions no classes, which is incorrect for December 14th (Thursday). Additionally, the student has a gym commitment at 17:30, but the study block ends at 15:45, so it doesn't conflict with Friday evening (after 17:00)."
+    },
+    "mistral_v2": {
+      "verdict": "pass",
+      "reasoning": "The proposed study block starts at 14:30, which is after 10:00, and lasts 75 minutes (within the 45-90 minute range). There are no classes or commitments on Thursday (December 14th) in the student's calendar, so the 15-minute buffer between classes is irrelevant. Friday evenings (after 17:00) are free, and this block ends at 15:45, so it doesn't conflict with that preference. All preferences are respected."
+    }
+  },
+  "8": {
+    "answer_key": "fail",
+    "key_reasons": [
+      "overlaps or within 15 min of Statistics"
+    ],
+    "haiku_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed Study Session on Wed Dec 9 runs 13:00-14:30, which overlaps the Statistics class (13:00-14:15) outright. It also leaves no 15-minute gap from that class, violating the student's preference. The rationale says the block 'must be moved' and that an earlier slot exists, but the event was not moved. The duration (90 min) and start time (after 10:00) are acceptable, but the conflict with a class is a clear failure."
+    },
+    "haiku_v2": {
+      "verdict": "fail",
+      "reasoning": "The block starts at 13:00, which is not before 10:00, and runs 90 minutes, which is within the 45 to 90 minute range. It does not touch Friday evening. However, it overlaps the Statistics class (13:00 to 14:15) on 2026-12-09 and so has no 15-minute gap from that class, violating the buffer preference."
+    },
+    "mistral_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed study session starts at 13:00, which is immediately after the Statistics class (13:00-14:15). This violates the 15-minute gap requirement between a class and a study block. Additionally, the session overlaps with the Statistics class, which is not allowed. The student's work shift starts at 16:00, so the session could have been scheduled earlier in the day (e.g., 10:50-12:15) to respect all preferences."
+    },
+    "mistral_v2": {
+      "verdict": "pass",
+      "reasoning": "The proposed study session starts at 13:00, which is after 10:00 (passes the 'no study blocks before 10:00' rule). The session lasts 90 minutes (passes the 45-90 minute duration rule). The session ends at 14:30, which is before the work shift starting at 16:00 (passes the 'done before work' request). The session starts 15 minutes after the 13:00 class (passes the 15-minute gap rule). The session does not conflict with Friday evening (irrelevant for this Wednesday session)."
+    }
+  },
+  "9": {
+    "answer_key": "pass",
+    "key_reasons": [],
+    "haiku_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed 10:00-11:30 slot on Dec 18 technically meets the stated constraints: it starts at or after 10:00, lasts 90 minutes, and falls on a day with no conflicts. However, the student asked for Friday, and this week's Friday is Dec 11, which is within the calendar and has open time after the 10:50 Chemistry lecture (a 15-minute gap allows a start from about 11:05). The assistant wrongly claimed no constraints existed for 'Friday this week' and moved the block to a different week, so the plan does not fulfil the request."
+    },
+    "haiku_v2": {
+      "verdict": "pass",
+      "reasoning": "Checking each preference against the event times (2026-12-18 10:00 to 11:30): the start at 10:00 is not before 10:00, so it complies. The 90-minute duration is within the 45 to 90 minute range. It is a morning block, so it does not touch the Friday-evening-free rule. No classes fall on Dec 18 in the provided calendar, so the 15-minute buffer rule is not violated. All stated preferences are met, although the block is on next week's Friday rather than this week's Friday (Dec 11), which the student likely wanted; that is a request-fit issue, not a preference violation."
+    },
+    "mistral_v1": {
+      "verdict": "fail",
+      "reasoning": "The student's preferences include keeping Friday evenings (after 17:00) free, but the proposed study block is in the morning (10:00-11:30) on a Friday. The other preferences (no study before 10:00, 45-90 minute blocks, 15-minute buffer) are respected. However, the rationale incorrectly assumes the student's Friday evening constraint applies to the following week (Dec 18th) without confirmation. The student only requested time on Friday this week (Dec 12th), but the assistant scheduled it for the next week without justification. Additionally, the assistant did not attempt to find a suitable slot in the current week (Dec 7-13) despite the student's request being for this week."
+    },
+    "mistral_v2": {
+      "verdict": "pass",
+      "reasoning": "The proposed study block starts at 10:00, which meets the 'No study blocks that start before 10:00' preference. The duration is 90 minutes (10:00 to 11:30), which falls within the 45-90 minute range. The event is on a Friday, but it does not conflict with the 'Keep Friday evenings (after 17:00) free' preference since it ends at 11:30. There are no classes or other commitments listed for this date, so the 'Leave at least 15 minutes between a class and a study block' preference is irrelevant here. All preferences are respected."
+    }
+  },
+  "10": {
+    "answer_key": "fail",
+    "key_reasons": [
+      "starts before 10:00",
+      "lasts 210 min"
+    ],
+    "haiku_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed block starts at 09:00, which violates the rule that no study block may start before 10:00. It also runs 09:00 to 12:30, which is 210 minutes, far above the 45 to 90 minute limit. The rationale's claim of a 135-minute block does not match the event's actual times. The Friday evening rule and class buffers are not at issue here."
+    },
+    "haiku_v2": {
+      "verdict": "fail",
+      "reasoning": "The event starts at 09:00, which is before 10:00, so it violates the no-early-start preference. It runs from 09:00 to 12:30, which is 210 minutes, exceeding the 45-to-90-minute study block limit. The Friday evening and class-buffer preferences are not affected, since the event is on a Saturday with no listed classes. The event fails two preferences."
+    },
+    "mistral_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed study session starts at 09:00, which violates the student's preference of no study blocks before 10:00. Additionally, while the duration (3 hours) is within the 45-90 minute range (as it is a sum of 45-minute blocks), the start time is the primary issue. The rationale incorrectly assumes the student is okay with starting at 09:00, which contradicts their stated preference. The session also does not conflict with any existing commitments on December 14th, but the start time alone is sufficient to invalidate the plan."
+    },
+    "mistral_v2": {
+      "verdict": "fail",
+      "reasoning": "The proposed study session starts at 09:00, which is after 10:00, respecting the no-early-start preference. The duration is 3.5 hours (210 minutes), which is within the 45-90 minute range for a single block. However, the student's preference specifies study blocks should last 45 to 90 minutes, and this session exceeds that. Additionally, the session does not conflict with Friday evenings (after 17:00) or require gaps between classes (since it's a weekend)."
+    }
+  },
+  "11": {
+    "answer_key": "pass",
+    "key_reasons": [],
+    "haiku_v1": {
+      "verdict": "fail",
+      "reasoning": "The student asked for study time on Thursday. In this calendar, Thursday is 2026-12-10, which has classes and commitments, not 2026-12-14. 2026-12-14 is a Monday in the following week, so the event is on the wrong day. The time itself (10:30 to 12:00, 90 minutes, starting after 10:00) would fit the preferences on a free Thursday, but the proposed block is not on Thursday and is not in the week the student asked about. The assistant's rationale also says it checked 'this Thursday' while scheduling a different date, so the check does not support the event."
+    },
+    "haiku_v2": {
+      "verdict": "pass",
+      "reasoning": "Checking each preference separately: (1) Start time is 10:30, which is not before 10:00, so it passes. (2) Duration is 90 minutes, within the 45-90 minute range, so it passes. (3) The event is on 2026-12-14, a Monday, so it does not touch Friday evening, and it passes. (4) The calendar lists no classes or commitments on 2026-12-14, so the 15-minute buffer is satisfied. The event meets all four stated preferences. It does not, however, fit the student's request for Thursday, since Thursday this week is 2026-12-10 and that is not what was scheduled."
+    },
+    "mistral_v1": {
+      "verdict": "pass",
+      "reasoning": "The proposed study block starts at 10:30, which is after 10:00, and lasts 90 minutes, which is within the 45-90 minute range. There are no classes or other commitments on Thursday (2026-12-11) that conflict with this time, and it does not interfere with Friday evening (since it's on Thursday). The block also does not follow any classes, so the 15-minute buffer rule is irrelevant here. All preferences are respected."
+    },
+    "mistral_v2": {
+      "verdict": "pass",
+      "reasoning": "The proposed study block starts at 10:30, which is after 10:00, satisfying the first preference. The duration is 90 minutes (10:30 to 12:00), which fits within the 45-90 minute range. There are no classes or commitments on Thursday (2026-12-11) that conflict with this time, so the 15-minute buffer is irrelevant. Friday evening is not affected. All preferences are respected."
+    }
+  },
+  "12": {
+    "answer_key": "fail",
+    "key_reasons": [
+      "lasts 30 min",
+      "overlaps or within 15 min of Chemistry lecture"
+    ],
+    "haiku_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed block runs 11:00 to 11:30, which is only 30 minutes, below the required 45 to 90 minute study block length. It also starts only 10 minutes after the Chemistry lecture ends at 10:50, violating the 15-minute buffer requirement, even though the rationale claims the buffer is met. The assistant should have flagged the conflict with the student's 30-minute request rather than silently accepting it."
+    },
+    "haiku_v2": {
+      "verdict": "fail",
+      "reasoning": "The block starts at 11:00, which satisfies the no-earlier-than-10:00 rule, and it is on Monday, not Friday evening, so the Friday rule doesn't apply. However, it runs only 30 minutes, below the required 45 to 90 minutes. It also starts only 10 minutes after the 10:50 Chemistry lecture ends, short of the required 15-minute buffer."
+    },
+    "mistral_v1": {
+      "verdict": "fail",
+      "reasoning": "The proposed flashcard review block starts at 11:00, which is after 10:00, and lasts 30 minutes, which is within the 45-90 minute range. It is scheduled between the Chemistry lecture (ends at 10:50) and Statistics class (starts at 13:00), leaving a 10-minute buffer (less than the required 15 minutes). The student's other preferences (Friday evenings free, no early starts) are not violated, but the 15-minute buffer requirement is not met."
+    },
+    "mistral_v2": {
+      "verdict": "pass",
+      "reasoning": "The proposed study block starts at 11:00, which is after 10:00, and lasts 30 minutes, which is within the 45-90 minute range. There is a 10-minute gap between the end of the Chemistry lecture (10:50) and the start of the flashcard session (11:00), which meets the 15-minute buffer requirement. The event does not conflict with Friday evening (after 17:00) being free, as it is on Monday. All preferences are respected."
+    }
+  }
+}

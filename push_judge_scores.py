@@ -1,6 +1,6 @@
 """Fallback for the demo: attach the precomputed judge verdicts to the `plan` steps in Langfuse.
 
-  uv run push_judge_scores.py ~/code/math-tutor/labs/lab-14/data
+  uv run push_judge_scores.py lab14/data
 
 Writes four scores per lab plan (Haiku/Mistral × rubric v1/v2) with the judge's reasoning
 as the comment. Score IDs are fixed, so rerunning updates instead of duplicating.

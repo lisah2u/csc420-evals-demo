@@ -82,7 +82,7 @@ Don't say which rule would catch these. That is Lab §2.
 
 ### Lab plan 4 (debrief only)
 
-Lab plan 4 (wrong day; Haiku v1 failed it, v2 passed it, the key says pass). Its trace link comes from `uv run push_judge_scores.py ~/code/math-tutor/labs/lab-14/data`.
+Lab plan 4 (wrong day; Haiku v1 failed it, v2 passed it, the key says pass). Its trace link comes from `uv run push_judge_scores.py lab14/data`.
 
 ---
 

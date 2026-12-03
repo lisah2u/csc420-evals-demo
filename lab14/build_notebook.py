@@ -1,11 +1,12 @@
-"""Build labs/lab-14/week-14-lab-14-grade-the-grader.ipynb in math-tutor.
+"""Build week-14-lab-14-grade-the-grader.ipynb (the Lab 14 notebook).
 
-SUPERSEDED (2026-12-02): the notebook is now edited by hand in math-tutor
+SUPERSEDED (2026-12-02): the notebook is now edited by hand. The released
+version is the one checked in next to this script (copied from math-tutor)
 (calendar picture, six pre-filled labels, demonstrated re-check, no optional
 or submit cells, a summary after section 5). Running this script overwrites
 those edits. Port them here first if you ever need to regenerate.
 
-  uv run --with nbformat python lab14/build_notebook.py ~/code/math-tutor/labs/lab-14
+  uv run --with nbformat python lab14/build_notebook.py lab14
 Then run math-tutor's release/nbfix on the result.
 
 The answer-key table in section 3 is built from data/verdicts.json and

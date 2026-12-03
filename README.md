@@ -12,6 +12,8 @@ Further reading:
 
 - [docs/langfuse-and-llm-judge.md](docs/langfuse-and-llm-judge.md): how tracing, scores and the LLM-as-judge evaluator are implemented.
 - [docs/how-the-lab-was-made.md](docs/how-the-lab-was-made.md): how Lab 14 was produced from this repo, step by step.
+- [docs/demo.md](docs/demo.md): the run sheet for the in-class demo.
+- [lab14/](lab14/README.md): the lab itself. Open `lab14/week-14-lab-14-grade-the-grader.ipynb` in Jupyter and run it from inside `lab14/` (it reads `data/` relative to the notebook). It needs no keys, Ollama or Langfuse.
 
 ---
 
@@ -89,6 +91,19 @@ Create `.env` in the repo root. It is gitignored; never commit it.
 | `JUDGE_MODEL` | `judge_preview.py` | default `anthropic/claude-haiku-5.5` |
 | `JUDGE_PROVIDER` | `langfuse_judge_setup.py` | default `openrouter`; must match the LLM connection's name in Langfuse |
 
+#### Where the keys are read
+
+Every script that talks to Langfuse calls `load_dotenv()` **before** importing `langfuse`, because the Langfuse client reads `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_BASE_URL` from the environment the first time `get_client()` is called. No file reads those three variables by name. The SDK does it implicitly.
+
+| Key | Loaded into the environment | Actually read |
+| --- | --- | --- |
+| Langfuse keys and URL | `load_dotenv()` in `run.py:24`, `experiment.py:57`, `langfuse_seed.py:24`, `langfuse_judge_setup.py:31`, `push_judge_scores.py:21`, `check_judge_scores.py:14` | inside the Langfuse SDK, at the first `get_client()` (e.g. `evals_demo/agent.py:94`) and by the `langfuse.openai` wrapper in `evals_demo/llm.py` |
+| `OPENROUTER_API_KEY` | `load_dotenv()` in `judge_preview.py:34` | `judge_preview.py:56` (`os.environ[...]`, so a missing key fails immediately) |
+| `OLLAMA_BASE_URL` | as above | `evals_demo/llm.py:85`. Ollama ignores API keys; the placeholder `"ollama"` there only satisfies the OpenAI SDK |
+| `PLANNER_MODEL`, `JUDGE_MODEL`, `JUDGE_PROVIDER` | as above | `run.py:42`, `experiment.py:187`, `judge_preview.py:35`, `langfuse_judge_setup.py:35` |
+
+The OpenRouter key for the **live judge inside Langfuse** is not in `.env` at all: it is stored in Langfuse (Settings → LLM Connections) and used by the Langfuse server. `lab14/build_notebook.py` also contains an optional student cell that looks for `OPENROUTER_API_KEY` in the environment or `~/.hermes/.env`; that cell was dropped from the released notebook.
+
 ---
 
 ## Running it
@@ -155,9 +170,9 @@ Prompts live in Langfuse Prompt Management, the cases are a Langfuse dataset, an
 | `run.py --cases c06 c07 --repeat 3` | Run selected cases several times (model output varies between runs) |
 | `rescore.py out/runs-X.jsonl` | Recompute code-check scores after changing `scoring.py` (rewrites the file in place) |
 | `rejudge_reference.py out/judge-*.jsonl` | Recompute the answer key after changing `prefcheck.py` (rewrites in place, no model calls) |
-| `push_judge_scores.py <lab data dir>` | Class-day fallback: attach precomputed judge verdicts to the traces |
-| `export_lab.py <lab data dir>` | Export the lab's plans, verdicts and gate runs as JSON |
-| `lab14/build_notebook.py <lab dir>` | Generate the Lab 14 notebook |
+| `push_judge_scores.py lab14/data` | Class-day fallback: attach precomputed judge verdicts to the traces |
+| `export_lab.py lab14/data` | Export the lab's plans, verdicts and gate runs as JSON (needs the original `out/` files; see ISSUES.md #1) |
+| `lab14/build_notebook.py lab14` | Superseded generator for the Lab 14 notebook; running it overwrites the hand-edited release |
 
 ---
 
@@ -273,7 +288,7 @@ These are the parts of the design that make it work as teaching material.
 evals_demo/          the agent, gate, scorer and answer key (a Python package)
 fixtures/            Sam's profile and the 11 cases
 rubrics/             judge prompts v1 and v2, and how to map them in Langfuse
-lab14/               notebook generator for Lab 14
+lab14/               Lab 14: the released notebook, its data/ and README, and the old generator
 docs/                implementation notes, the experiments guide, and the diagram scripts
 run.py, summarize.py, rescore.py                       agent runs and code-check results
 judge_preview.py, compare_judges.py, rejudge_reference.py   offline judge experiments

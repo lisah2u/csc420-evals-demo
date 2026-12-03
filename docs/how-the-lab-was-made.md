@@ -1,6 +1,6 @@
 # How Lab 14 was made
 
-Lab 14, **"Grade the Grader"**, is a Jupyter notebook in the separate course repo (`math-tutor/labs/lab-14`). Students label 12 planner outputs themselves, compare two LLM judges with an answer key, see what one changed line in the rubric does, and reason about three candidate rules for the confirmation gate. The notebook needs **no API keys, Ollama or Langfuse**: everything it shows was computed in this repo and exported as JSON.
+Lab 14, **"Grade the Grader"**, is a Jupyter notebook in [lab14/](../lab14/) (it is also published in the separate course repo, `math-tutor/labs/lab-14`). Students label 12 planner outputs themselves, compare two LLM judges with an answer key, see what one changed line in the rubric does, and reason about three candidate rules for the confirmation gate. The notebook needs **no API keys, Ollama or Langfuse**: everything it shows was computed in this repo and exported as JSON.
 
 This document records that pipeline so it can be understood, repeated or changed. Batch timestamps refer to files in `out/`, which is gitignored and exists only on the machine that made the runs. Where a step is inferred from the files rather than recorded, it says so.
 
@@ -11,7 +11,7 @@ fixtures + agent ──run.py──► out/runs-*.jsonl ──judge_preview.py�
                                     │                                     │
                                     └──────────── export_lab.py ◄─────────┘
                                                        │
-                                     math-tutor/labs/lab-14/data/*.json
+                                     lab14/data/*.json
                                                        │
                                          lab14/build_notebook.py
                                                        │
@@ -71,7 +71,7 @@ The lesson for students: disagreement between judge and key is evidence about *b
 ## Step 7 · Export the lab data
 
 ```sh
-uv run export_lab.py ~/code/math-tutor/labs/lab-14/data
+uv run export_lab.py lab14/data
 ```
 
 This writes four files:
@@ -86,10 +86,10 @@ This writes four files:
 ## Step 8 · Generate the notebook
 
 ```sh
-uv run --with nbformat python lab14/build_notebook.py ~/code/math-tutor/labs/lab-14
+uv run --with nbformat python lab14/build_notebook.py lab14
 ```
 
-[lab14/build_notebook.py](../lab14/build_notebook.py) builds the notebook from a list of markdown and code cells, then math-tutor's `release/nbfix` is run on the result. The answer-key table is generated from `verdicts.json`, but some figures in the text are written by hand: *"Plans 4, 7, 9 and 11 are on the wrong day"* and *"Mistral agreed with the key on 7 of 12 plans under both rubrics"*. **If the picks or verdicts change, update those sentences by hand.**
+[lab14/build_notebook.py](../lab14/build_notebook.py) builds the notebook from a list of markdown and code cells, then math-tutor's `release/nbfix` is run on the result. **The generator is now superseded:** the released notebook was edited by hand afterwards, and that version is the one in `lab14/`. Running the generator overwrites it. The answer-key table is generated from `verdicts.json`, but some figures in the text are written by hand: *"Plans 4, 7, 9 and 11 are on the wrong day"* and *"Mistral agreed with the key on 7 of 12 plans under both rubrics"*. **If the picks or verdicts change, update those sentences by hand.**
 
 The notebook's teaching sequence:
 
@@ -106,7 +106,7 @@ The notebook's teaching sequence:
 uv run langfuse_judge_setup.py                     # live evaluator + rule on `plan`
 uv run run.py --gate off --cases c01 c03 c08       # fresh traces for the rule to score
 uv run check_judge_scores.py
-uv run push_judge_scores.py ~/code/math-tutor/labs/lab-14/data   # fallback: the lab's verdicts on the lab's traces
+uv run push_judge_scores.py lab14/data   # fallback: the lab's verdicts on the lab's traces
 ```
 
 The small batches `115716` (c01, c03, c08) and `120731` (c01, c03) match this pattern and were probably used to check that the live evaluator fires. `push_judge_scores.py` attaches the exact verdicts the students see to the original traces. The trace IDs are carried in `plans.json`, so in class any lab plan can be opened in Langfuse with its full trace and all four judge scores.

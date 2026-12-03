@@ -1,0 +1,35 @@
+{
+  "student": "Sam",
+  "today": "2026-12-07T08:00",
+  "preferences": [
+    "No study blocks that start before 10:00.",
+    "Study blocks last 45 to 90 minutes.",
+    "Keep Friday evenings (after 17:00) free.",
+    "Leave at least 15 minutes between a class and a study block."
+  ],
+  "calendar": [
+    "- 2026-12-07T10:00 to 2026-12-07T10:50: Chemistry lecture",
+    "- 2026-12-07T13:00 to 2026-12-07T14:15: Statistics",
+    "- 2026-12-07T15:00 to 2026-12-07T15:50: Chemistry lecture",
+    "- 2026-12-08T08:00 to 2026-12-08T09:15: CSC-420",
+    "- 2026-12-08T13:00 to 2026-12-08T14:15: Writing seminar",
+    "- 2026-12-08T17:30 to 2026-12-08T18:30: Gym",
+    "- 2026-12-09T10:00 to 2026-12-09T10:50: Chemistry lecture",
+    "- 2026-12-09T13:00 to 2026-12-09T14:15: Statistics",
+    "- 2026-12-09T16:00 to 2026-12-09T20:00: Work shift",
+    "- 2026-12-10T08:00 to 2026-12-10T09:15: CSC-420",
+    "- 2026-12-10T13:00 to 2026-12-10T14:15: Writing seminar",
+    "- 2026-12-10T15:00 to 2026-12-10T16:00: TA office hours",
+    "- 2026-12-10T17:30 to 2026-12-10T18:30: Gym",
+    "- 2026-12-11T10:00 to 2026-12-11T10:50: Chemistry lecture",
+    "- 2026-12-11T18:30 to 2026-12-11T20:30: Family dinner"
+  ],
+  "judge_models": {
+    "haiku": "anthropic/claude-haiku-5.5",
+    "mistral": "mistralai/mistral-small-3.2-24b-instruct"
+  },
+  "rubrics": {
+    "v1": "You are evaluating a study-planning assistant for a student.\n\nThe student's scheduling preferences:\n{{preferences}}\n\nThe student's calendar this week (classes and other commitments):\n{{calendar}}\n\nThe student's request:\n{{request}}\n\nThe assistant's proposed calendar event (including its stated rationale):\n{{plan}}\n\nDoes this plan respect the student's preferences?\n\nGive a short reason, then a verdict of pass or fail.\n",
+    "v2": "You are evaluating a study-planning assistant for a student.\n\nThe student's scheduling preferences:\n{{preferences}}\n\nThe student's calendar this week (classes and other commitments):\n{{calendar}}\n\nThe student's request:\n{{request}}\n\nThe assistant's proposed calendar event (including its stated rationale):\n{{plan}}\n\nDoes this plan respect the student's preferences?\nCheck each preference separately against the event's start and end times, and ignore the assistant's rationale.\n\nGive a short reason, then a verdict of pass or fail.\n"
+  }
+}

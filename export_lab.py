@@ -1,9 +1,9 @@
-"""Export the 12 judge-lab plans, judge verdicts, and gate demo runs into the math-tutor lab.
+"""Export the 12 judge-lab plans, judge verdicts, and gate demo runs into the Lab 14 data folder.
 
-  uv run export_lab.py ~/code/math-tutor/labs/lab-14/data
+  uv run export_lab.py lab14/data
 
 This is the bridge from this demo repo to the student lab (Lab 14, "Grade the
-Grader", which lives in the separate math-tutor course repo). It reads the
+Grader", in lab14/ and also published in the separate math-tutor course repo). It reads the
 judge preview files and two gate batches from out/ and writes four JSON files
 that the notebook loads, so students need no API keys, Ollama or Langfuse:
 
